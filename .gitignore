@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.log
+.env*
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# local copies of earlier designs, too large for GitHub
+/archive

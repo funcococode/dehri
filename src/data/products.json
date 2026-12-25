@@ -1,0 +1,927 @@
+[
+  {
+    "slug": "jaal",
+    "name": "Jaal",
+    "category": "cushion-covers",
+    "price": 2400,
+    "fabric": "Cotton linen",
+    "blurb": "A lattice, printed edge to edge so the grid runs unbroken across the seam.",
+    "weave": "plain",
+    "pattern": "jaal",
+    "tile": [
+      0.12,
+      0.12
+    ],
+    "sizes": [
+      {
+        "label": "45 × 45 cm",
+        "add": 0
+      },
+      {
+        "label": "50 × 50 cm",
+        "add": 300
+      },
+      {
+        "label": "60 × 60 cm",
+        "add": 700
+      }
+    ],
+    "care": "Machine wash cold, inside out. Dry in shade. Iron on the reverse.",
+    "includes": "One cover with a concealed zip. Cushion insert not included.",
+    "colours": [
+      {
+        "id": "madder",
+        "name": "Madder",
+        "family": "Red",
+        "base": "#A3182F",
+        "accent": "#F3C9C4",
+        "third": "#F0A23A",
+        "wall": "#E7A9A6"
+      },
+      {
+        "id": "neel",
+        "name": "Neel",
+        "family": "Blue",
+        "base": "#20386F",
+        "accent": "#DCE4F0",
+        "third": "#E9B44C",
+        "wall": "#A9BFDC"
+      },
+      {
+        "id": "neem",
+        "name": "Neem",
+        "family": "Green",
+        "base": "#F0EEDF",
+        "accent": "#2F6148",
+        "third": "#C9503A",
+        "wall": "#9DBE9B"
+      }
+    ]
+  },
+  {
+    "slug": "genda",
+    "name": "Genda",
+    "category": "cushion-covers",
+    "price": 2800,
+    "fabric": "Cotton linen",
+    "blurb": "Marigold heads scattered the way they fall from a garland.",
+    "weave": "plain",
+    "pattern": "genda",
+    "tile": [
+      0.24,
+      0.24
+    ],
+    "sizes": [
+      {
+        "label": "45 × 45 cm",
+        "add": 0
+      },
+      {
+        "label": "50 × 50 cm",
+        "add": 300
+      },
+      {
+        "label": "60 × 60 cm",
+        "add": 700
+      }
+    ],
+    "care": "Machine wash cold, inside out. Dry in shade. Iron on the reverse.",
+    "includes": "One cover with a concealed zip. Cushion insert not included.",
+    "colours": [
+      {
+        "id": "haldi",
+        "name": "Haldi",
+        "family": "Yellow",
+        "base": "#F6E3C0",
+        "accent": "#E38A14",
+        "third": "#3C6A45",
+        "wall": "#DDA23A"
+      },
+      {
+        "id": "gulab",
+        "name": "Gulab",
+        "family": "Pink",
+        "base": "#F3C3C8",
+        "accent": "#B81B4A",
+        "third": "#4E7350",
+        "wall": "#C9D8C2"
+      },
+      {
+        "id": "raat",
+        "name": "Raat",
+        "family": "Blue",
+        "base": "#1D2A52",
+        "accent": "#F0A530",
+        "third": "#7FA58A",
+        "wall": "#C3B4DA"
+      }
+    ]
+  },
+  {
+    "slug": "makhmal",
+    "name": "Makhmal",
+    "category": "cushion-covers",
+    "price": 3200,
+    "fabric": "Cotton velvet",
+    "blurb": "Plain velvet with a contrast piped edge. It changes shade when you run a hand across it.",
+    "weave": "velvet",
+    "pattern": "plain",
+    "tile": [
+      0.3,
+      0.3
+    ],
+    "sizes": [
+      {
+        "label": "45 × 45 cm",
+        "add": 0
+      },
+      {
+        "label": "50 × 50 cm",
+        "add": 300
+      },
+      {
+        "label": "60 × 60 cm",
+        "add": 700
+      }
+    ],
+    "care": "Machine wash cold, inside out. Dry in shade. Iron on the reverse.",
+    "includes": "One cover with a concealed zip. Cushion insert not included.",
+    "colours": [
+      {
+        "id": "lac",
+        "name": "Lac",
+        "family": "Red",
+        "base": "#96102F",
+        "accent": "#F0B7A8",
+        "third": "#F0B7A8",
+        "wall": "#F0BDB4"
+      },
+      {
+        "id": "bottle",
+        "name": "Bottle",
+        "family": "Green",
+        "base": "#0F4A3A",
+        "accent": "#E2A63B",
+        "third": "#E2A63B",
+        "wall": "#E4B651"
+      },
+      {
+        "id": "jamun",
+        "name": "Jamun",
+        "family": "Purple",
+        "base": "#4A1B4D",
+        "accent": "#E58A9B",
+        "third": "#E58A9B",
+        "wall": "#BCA8D6"
+      }
+    ]
+  },
+  {
+    "slug": "lehariya",
+    "name": "Lehariya",
+    "category": "cushion-covers",
+    "price": 2600,
+    "fabric": "Cotton slub",
+    "blurb": "Diagonal waves, after the tie-dye of Rajasthan's monsoon turbans.",
+    "weave": "slub",
+    "pattern": "lehariya",
+    "tile": [
+      0.15,
+      0.15
+    ],
+    "sizes": [
+      {
+        "label": "45 × 45 cm",
+        "add": 0
+      },
+      {
+        "label": "50 × 50 cm",
+        "add": 300
+      },
+      {
+        "label": "60 × 60 cm",
+        "add": 700
+      }
+    ],
+    "care": "Machine wash cold, inside out. Dry in shade. Iron on the reverse.",
+    "includes": "One cover with a concealed zip. Cushion insert not included.",
+    "colours": [
+      {
+        "id": "saawan",
+        "name": "Saawan",
+        "family": "Green",
+        "base": "#F4EFD9",
+        "accent": "#1E7A5E",
+        "third": "#E9A92F",
+        "wall": "#A8CDBB"
+      },
+      {
+        "id": "rani",
+        "name": "Rani",
+        "family": "Pink",
+        "base": "#F8DCD8",
+        "accent": "#C3134F",
+        "third": "#EE8E2C",
+        "wall": "#EFA7B4"
+      },
+      {
+        "id": "aasman",
+        "name": "Aasman",
+        "family": "Blue",
+        "base": "#E8EEF4",
+        "accent": "#2A5AA0",
+        "third": "#D7466A",
+        "wall": "#B3CBE6"
+      }
+    ]
+  },
+  {
+    "slug": "chaukhana",
+    "name": "Chaukhana",
+    "category": "sofa-throws",
+    "price": 8900,
+    "fabric": "Merino wool",
+    "blurb": "A broad check in three colours that reads differently from every side of the sofa.",
+    "weave": "twill",
+    "pattern": "check",
+    "tile": [
+      0.42,
+      0.42
+    ],
+    "sizes": [
+      {
+        "label": "130 × 170 cm",
+        "add": 0
+      },
+      {
+        "label": "150 × 200 cm",
+        "add": 1800
+      }
+    ],
+    "care": "Hand wash cold or dry clean. Dry flat, away from direct sun.",
+    "includes": "One throw with hand-knotted fringe on both ends.",
+    "colours": [
+      {
+        "id": "mirch",
+        "name": "Mirch",
+        "family": "Red",
+        "base": "#B3202E",
+        "accent": "#F2D9C2",
+        "third": "#3A1424",
+        "wall": "#EBC5A8"
+      },
+      {
+        "id": "kaai",
+        "name": "Kaai",
+        "family": "Green",
+        "base": "#2F5D45",
+        "accent": "#E9DDB5",
+        "third": "#C9562E",
+        "wall": "#C2CFA6"
+      },
+      {
+        "id": "samundar",
+        "name": "Samundar",
+        "family": "Blue",
+        "base": "#25477F",
+        "accent": "#E3E6EA",
+        "third": "#E59A36",
+        "wall": "#E8C27A"
+      }
+    ]
+  },
+  {
+    "slug": "lehar",
+    "name": "Lehar",
+    "category": "sofa-throws",
+    "price": 9400,
+    "fabric": "Wool and cotton",
+    "blurb": "Chevrons woven, not printed, so both faces are worth showing.",
+    "weave": "twill",
+    "pattern": "chevron",
+    "tile": [
+      0.2,
+      0.16
+    ],
+    "sizes": [
+      {
+        "label": "130 × 170 cm",
+        "add": 0
+      },
+      {
+        "label": "150 × 200 cm",
+        "add": 1800
+      }
+    ],
+    "care": "Hand wash cold or dry clean. Dry flat, away from direct sun.",
+    "includes": "One throw with hand-knotted fringe on both ends.",
+    "colours": [
+      {
+        "id": "genda",
+        "name": "Marigold",
+        "family": "Yellow",
+        "base": "#E0951F",
+        "accent": "#F7E8C9",
+        "third": "#A33A1C",
+        "wall": "#EFCB83"
+      },
+      {
+        "id": "rani",
+        "name": "Rani",
+        "family": "Pink",
+        "base": "#C2255C",
+        "accent": "#F7D3D6",
+        "third": "#6E1238",
+        "wall": "#F0B9B4"
+      },
+      {
+        "id": "kohra",
+        "name": "Kohra",
+        "family": "Neutral",
+        "base": "#8C93A6",
+        "accent": "#EEF0F2",
+        "third": "#3B4260",
+        "wall": "#C6CCDA"
+      }
+    ]
+  },
+  {
+    "slug": "kinara",
+    "name": "Kinara",
+    "category": "sofa-throws",
+    "price": 7800,
+    "fabric": "Merino wool",
+    "blurb": "One quiet field of colour, with everything happening at the ends.",
+    "weave": "twill",
+    "pattern": "kinara",
+    "tile": null,
+    "sizes": [
+      {
+        "label": "130 × 170 cm",
+        "add": 0
+      },
+      {
+        "label": "150 × 200 cm",
+        "add": 1800
+      }
+    ],
+    "care": "Hand wash cold or dry clean. Dry flat, away from direct sun.",
+    "includes": "One throw with hand-knotted fringe on both ends.",
+    "colours": [
+      {
+        "id": "anaar",
+        "name": "Anaar",
+        "family": "Red",
+        "base": "#8E1838",
+        "accent": "#F0A037",
+        "third": "#F6D8CF",
+        "wall": "#E5A19E"
+      },
+      {
+        "id": "kesar",
+        "name": "Kesar",
+        "family": "Yellow",
+        "base": "#E7A32B",
+        "accent": "#A3182F",
+        "third": "#FBEBCB",
+        "wall": "#C8D3B4"
+      },
+      {
+        "id": "neel",
+        "name": "Neel",
+        "family": "Blue",
+        "base": "#1F3468",
+        "accent": "#E8708A",
+        "third": "#E6ECF5",
+        "wall": "#A7B9DD"
+      }
+    ]
+  },
+  {
+    "slug": "dori",
+    "name": "Dori",
+    "category": "sofa-throws",
+    "price": 6900,
+    "fabric": "Brushed cotton",
+    "blurb": "Fine cords of colour on a light ground. The summer one.",
+    "weave": "slub",
+    "pattern": "cords",
+    "tile": [
+      0.09,
+      0.09
+    ],
+    "sizes": [
+      {
+        "label": "130 × 170 cm",
+        "add": 0
+      },
+      {
+        "label": "150 × 200 cm",
+        "add": 1800
+      }
+    ],
+    "care": "Hand wash cold or dry clean. Dry flat, away from direct sun.",
+    "includes": "One throw with hand-knotted fringe on both ends.",
+    "colours": [
+      {
+        "id": "gulab",
+        "name": "Gulab",
+        "family": "Pink",
+        "base": "#F9E9E4",
+        "accent": "#CF3E66",
+        "third": "#E99A3B",
+        "wall": "#EDB1A9"
+      },
+      {
+        "id": "pudina",
+        "name": "Pudina",
+        "family": "Green",
+        "base": "#EFF3E6",
+        "accent": "#3D8264",
+        "third": "#D9A63A",
+        "wall": "#A9CDB6"
+      },
+      {
+        "id": "syahi",
+        "name": "Syahi",
+        "family": "Blue",
+        "base": "#EEF1F6",
+        "accent": "#27407A",
+        "third": "#B9304B",
+        "wall": "#B6C4E0"
+      }
+    ]
+  },
+  {
+    "slug": "subah",
+    "name": "Subah",
+    "category": "bedsheets",
+    "price": 11500,
+    "fabric": "Cotton percale",
+    "blurb": "Crisp ticking stripe. Cool side on both sides.",
+    "weave": "plain",
+    "pattern": "stripe",
+    "tile": [
+      0.11,
+      0.11
+    ],
+    "sizes": [
+      {
+        "label": "Double, 230 × 260 cm",
+        "add": 0
+      },
+      {
+        "label": "Queen, 260 × 275 cm",
+        "add": 1600
+      },
+      {
+        "label": "King, 280 × 290 cm",
+        "add": 2900
+      }
+    ],
+    "care": "Machine wash at 30°C. Line dry. Iron while slightly damp.",
+    "includes": "One flat sheet and two pillowcases.",
+    "colours": [
+      {
+        "id": "aasman",
+        "name": "Aasman",
+        "family": "Blue",
+        "base": "#F3F6FA",
+        "accent": "#3C68A8",
+        "third": "#3C68A8",
+        "wall": "#B9CDE6"
+      },
+      {
+        "id": "haldi",
+        "name": "Haldi",
+        "family": "Yellow",
+        "base": "#FCF4E2",
+        "accent": "#DE9A25",
+        "third": "#DE9A25",
+        "wall": "#F0C869"
+      },
+      {
+        "id": "gulab",
+        "name": "Gulab",
+        "family": "Pink",
+        "base": "#FCEFEE",
+        "accent": "#CF5270",
+        "third": "#CF5270",
+        "wall": "#F0BFC0"
+      }
+    ]
+  },
+  {
+    "slug": "bageecha",
+    "name": "Bageecha",
+    "category": "bedsheets",
+    "price": 14200,
+    "fabric": "Cotton sateen",
+    "blurb": "A garden seen from the terrace: vines, buds and one open flower in every repeat.",
+    "weave": "satin",
+    "pattern": "vine",
+    "tile": [
+      0.36,
+      0.36
+    ],
+    "sizes": [
+      {
+        "label": "Double, 230 × 260 cm",
+        "add": 0
+      },
+      {
+        "label": "Queen, 260 × 275 cm",
+        "add": 1600
+      },
+      {
+        "label": "King, 280 × 290 cm",
+        "add": 2900
+      }
+    ],
+    "care": "Machine wash at 30°C. Line dry. Iron while slightly damp.",
+    "includes": "One flat sheet and two pillowcases.",
+    "colours": [
+      {
+        "id": "baagh",
+        "name": "Baagh",
+        "family": "Green",
+        "base": "#F5F1E2",
+        "accent": "#2F6B4B",
+        "third": "#C93A4F",
+        "wall": "#B4CDA9"
+      },
+      {
+        "id": "raat",
+        "name": "Raat",
+        "family": "Blue",
+        "base": "#1E2F63",
+        "accent": "#A9C3DE",
+        "third": "#F0A93C",
+        "wall": "#93AAD3"
+      },
+      {
+        "id": "falsa",
+        "name": "Falsa",
+        "family": "Purple",
+        "base": "#F1E6EF",
+        "accent": "#6B3A78",
+        "third": "#D9577A",
+        "wall": "#C7B0D8"
+      }
+    ]
+  },
+  {
+    "slug": "saada",
+    "name": "Saada",
+    "category": "bedsheets",
+    "price": 12400,
+    "fabric": "Cotton sateen",
+    "blurb": "Solid colour with a corded border. Made to be layered with something louder.",
+    "weave": "satin",
+    "pattern": "plain",
+    "tile": [
+      0.4,
+      0.4
+    ],
+    "sizes": [
+      {
+        "label": "Double, 230 × 260 cm",
+        "add": 0
+      },
+      {
+        "label": "Queen, 260 × 275 cm",
+        "add": 1600
+      },
+      {
+        "label": "King, 280 × 290 cm",
+        "add": 2900
+      }
+    ],
+    "care": "Machine wash at 30°C. Line dry. Iron while slightly damp.",
+    "includes": "One flat sheet and two pillowcases.",
+    "colours": [
+      {
+        "id": "neelam",
+        "name": "Neelam",
+        "family": "Blue",
+        "base": "#2C4C8C",
+        "accent": "#F3E3C4",
+        "third": "#F3E3C4",
+        "wall": "#C4D2E8"
+      },
+      {
+        "id": "kamal",
+        "name": "Kamal",
+        "family": "Pink",
+        "base": "#E79AA6",
+        "accent": "#9E1B43",
+        "third": "#9E1B43",
+        "wall": "#F3CFCB"
+      },
+      {
+        "id": "doodh",
+        "name": "Doodh",
+        "family": "Neutral",
+        "base": "#F6F5F3",
+        "accent": "#22376B",
+        "third": "#22376B",
+        "wall": "#8FA7CF"
+      }
+    ]
+  },
+  {
+    "slug": "boond",
+    "name": "Boond",
+    "category": "bedsheets",
+    "price": 10800,
+    "fabric": "Cotton percale",
+    "blurb": "First drops of rain on a dry floor, spaced by eye.",
+    "weave": "plain",
+    "pattern": "drops",
+    "tile": [
+      0.2,
+      0.2
+    ],
+    "sizes": [
+      {
+        "label": "Double, 230 × 260 cm",
+        "add": 0
+      },
+      {
+        "label": "Queen, 260 × 275 cm",
+        "add": 1600
+      },
+      {
+        "label": "King, 280 × 290 cm",
+        "add": 2900
+      }
+    ],
+    "care": "Machine wash at 30°C. Line dry. Iron while slightly damp.",
+    "includes": "One flat sheet and two pillowcases.",
+    "colours": [
+      {
+        "id": "neel",
+        "name": "Neel",
+        "family": "Blue",
+        "base": "#EFF3F9",
+        "accent": "#26437F",
+        "third": "#26437F",
+        "wall": "#A8BEDF"
+      },
+      {
+        "id": "mitti",
+        "name": "Mitti",
+        "family": "Red",
+        "base": "#C4543C",
+        "accent": "#FBE6D3",
+        "third": "#FBE6D3",
+        "wall": "#EDBE9E"
+      },
+      {
+        "id": "pudina",
+        "name": "Pudina",
+        "family": "Green",
+        "base": "#DDEBDD",
+        "accent": "#2E6E55",
+        "third": "#D6573D",
+        "wall": "#8FBBA2"
+      }
+    ]
+  },
+  {
+    "slug": "parda",
+    "name": "Parda",
+    "category": "curtains",
+    "price": 12900,
+    "fabric": "Cotton velvet",
+    "blurb": "Heavy velvet that closes a room properly. Pools slightly if you let it.",
+    "weave": "velvet",
+    "pattern": "plain",
+    "tile": [
+      0.4,
+      0.4
+    ],
+    "sizes": [
+      {
+        "label": "Window, 5 ft drop",
+        "add": 0
+      },
+      {
+        "label": "Door, 7 ft drop",
+        "add": 1700
+      },
+      {
+        "label": "Tall door, 9 ft drop",
+        "add": 3600
+      }
+    ],
+    "care": "Dry clean, or hand wash cold. Steam while hanging to drop the creases.",
+    "includes": "One panel, pinch pleated and lined, ready for rings. Order two for a pair.",
+    "colours": [
+      {
+        "id": "lac",
+        "name": "Lac",
+        "family": "Red",
+        "base": "#9A1032",
+        "accent": "#9A1032",
+        "third": "#9A1032",
+        "wall": "#E9B1AE"
+      },
+      {
+        "id": "jungle",
+        "name": "Jungle",
+        "family": "Green",
+        "base": "#14523C",
+        "accent": "#14523C",
+        "third": "#14523C",
+        "wall": "#BFD0AE"
+      },
+      {
+        "id": "kesar",
+        "name": "Kesar",
+        "family": "Yellow",
+        "base": "#D98A17",
+        "accent": "#D98A17",
+        "third": "#D98A17",
+        "wall": "#C2CDE6"
+      }
+    ]
+  },
+  {
+    "slug": "jharokha",
+    "name": "Jharokha",
+    "category": "curtains",
+    "price": 9800,
+    "fabric": "Linen",
+    "blurb": "Rows of small arched windows, printed on linen, for the window you already have.",
+    "weave": "plain",
+    "pattern": "arch",
+    "tile": [
+      0.3,
+      0.36
+    ],
+    "sizes": [
+      {
+        "label": "Window, 5 ft drop",
+        "add": 0
+      },
+      {
+        "label": "Door, 7 ft drop",
+        "add": 1700
+      },
+      {
+        "label": "Tall door, 9 ft drop",
+        "add": 3600
+      }
+    ],
+    "care": "Dry clean, or hand wash cold. Steam while hanging to drop the creases.",
+    "includes": "One panel, pinch pleated and lined, ready for rings. Order two for a pair.",
+    "colours": [
+      {
+        "id": "neem",
+        "name": "Neem",
+        "family": "Green",
+        "base": "#EFF1E2",
+        "accent": "#3B7355",
+        "third": "#D98C2B",
+        "wall": "#A7C6A3"
+      },
+      {
+        "id": "gerua",
+        "name": "Gerua",
+        "family": "Red",
+        "base": "#F8E5D8",
+        "accent": "#B8432F",
+        "third": "#2F5E58",
+        "wall": "#E8B296"
+      },
+      {
+        "id": "neel",
+        "name": "Neel",
+        "family": "Blue",
+        "base": "#24407A",
+        "accent": "#E6EBF3",
+        "third": "#EBAA3E",
+        "wall": "#B4C6E2"
+      }
+    ]
+  },
+  {
+    "slug": "dhoop",
+    "name": "Dhoop",
+    "category": "curtains",
+    "price": 7400,
+    "fabric": "Sheer linen",
+    "blurb": "Sheer enough to keep the afternoon, woven tightly enough to keep it to yourself.",
+    "weave": "slub",
+    "pattern": "plain",
+    "tile": [
+      0.4,
+      0.4
+    ],
+    "sizes": [
+      {
+        "label": "Window, 5 ft drop",
+        "add": 0
+      },
+      {
+        "label": "Door, 7 ft drop",
+        "add": 1700
+      },
+      {
+        "label": "Tall door, 9 ft drop",
+        "add": 3600
+      }
+    ],
+    "care": "Dry clean, or hand wash cold. Steam while hanging to drop the creases.",
+    "includes": "One panel, pinch pleated and lined, ready for rings. Order two for a pair.",
+    "colours": [
+      {
+        "id": "safed",
+        "name": "Safed",
+        "family": "Neutral",
+        "base": "#FAF9F6",
+        "accent": "#FAF9F6",
+        "third": "#FAF9F6",
+        "wall": "#9FC2AE"
+      },
+      {
+        "id": "gulab",
+        "name": "Gulab",
+        "family": "Pink",
+        "base": "#F4AFB4",
+        "accent": "#F4AFB4",
+        "third": "#F4AFB4",
+        "wall": "#F2D3C9"
+      },
+      {
+        "id": "dhaani",
+        "name": "Dhaani",
+        "family": "Green",
+        "base": "#BFD67A",
+        "accent": "#BFD67A",
+        "third": "#BFD67A",
+        "wall": "#D9E4C4"
+      }
+    ]
+  },
+  {
+    "slug": "patti",
+    "name": "Patti",
+    "category": "curtains",
+    "price": 8600,
+    "fabric": "Cotton canvas",
+    "blurb": "Wide awning stripes that fold into ribbons of colour when the pleats close.",
+    "weave": "plain",
+    "pattern": "awning",
+    "tile": [
+      0.24,
+      0.24
+    ],
+    "sizes": [
+      {
+        "label": "Window, 5 ft drop",
+        "add": 0
+      },
+      {
+        "label": "Door, 7 ft drop",
+        "add": 1700
+      },
+      {
+        "label": "Tall door, 9 ft drop",
+        "add": 3600
+      }
+    ],
+    "care": "Dry clean, or hand wash cold. Steam while hanging to drop the creases.",
+    "includes": "One panel, pinch pleated and lined, ready for rings. Order two for a pair.",
+    "colours": [
+      {
+        "id": "mela",
+        "name": "Mela",
+        "family": "Red",
+        "base": "#FBEDE2",
+        "accent": "#B7203B",
+        "third": "#B7203B",
+        "wall": "#A9C9B4"
+      },
+      {
+        "id": "sarson",
+        "name": "Sarson",
+        "family": "Yellow",
+        "base": "#FCF3DC",
+        "accent": "#E3A11F",
+        "third": "#E3A11F",
+        "wall": "#A9BBDD"
+      },
+      {
+        "id": "neem",
+        "name": "Neem",
+        "family": "Green",
+        "base": "#F1F4EA",
+        "accent": "#2C6A4C",
+        "third": "#2C6A4C",
+        "wall": "#EDB9B6"
+      }
+    ]
+  }
+]

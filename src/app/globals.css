@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #12141c;
+  --color-paper: #f6f6f3;
+  --color-madder: #a3262e; /* the one accent: main buttons, links, current item */
+  --color-madder-lit: #e2705f; /* the same, on ink */
+  --font-display: var(--font-title), "Fraunces", serif;
+  --font-sans: var(--font-text), "Hanken Grotesk", system-ui, sans-serif;
+  --font-hand: var(--font-pen), "Homemade Apple", cursive;
+  --ease-nib: cubic-bezier(0.62, 0.05, 0.12, 1);
+}
+
+/* short notes in the shopkeeper's own hand. Never for prices, buttons or anything you must read to buy */
+@utility hand { font-family: var(--font-hand); font-weight: 400; letter-spacing: 0; word-spacing: 0.04em; line-height: 1.65; }
+
+/* how full the hatching is, 0 to 1: animatable */
+@property --fill { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --draw { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 300; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+  h1, .engraved { font-variation-settings: "opsz" 144; } /* finest cut for the largest letters; smaller titles get a sturdier one automatically */
+  .font-display { font-weight: 300; }
+  .hand { font-variation-settings: normal; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--color-madder); color: var(--color-paper); }
+}
+
+@utility gutter { padding-inline: clamp(1.125rem, 4vw, 4rem); }
+@utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+/* a ruled underline that is drawn away on hover */
+@utility thread {
+  background: linear-gradient(var(--color-madder), var(--color-madder)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease-nib);
+  @media (hover: hover) { &:hover { background-size: 0% 1px; background-position: 100% 100%; } }
+}
+/* Buttons are hatched: pen strokes thicken until they meet. */
+@utility hatch {
+  --fill: 0;
+  border: 1px solid currentColor;
+  background-image: repeating-linear-gradient(-58deg, var(--color-ink) 0 min(var(--fill) * 5px, 5px), transparent min(var(--fill) * 5.5px, 5px) 5px);
+  transition: --fill 0.5s var(--ease-nib), color 0.3s 0.08s;
+  &:where([aria-pressed="true"], [data-on="true"], :has(:checked)) { --fill: 1; color: var(--color-paper); border-color: var(--color-ink); }
+  @media (hover: hover) { &:hover { --fill: 1; color: var(--color-paper); border-color: var(--color-ink); } }
+}
+/* the main button: always a solid ground under light text; on hover black strokes close over the madder */
+@utility hatch-solid {
+  --fill: 0;
+  color: var(--color-paper);
+  border: 1px solid var(--color-madder);
+  background-color: var(--color-madder);
+  background-image: repeating-linear-gradient(-58deg, var(--color-ink) 0 min(var(--fill) * 5px, 5px), transparent min(var(--fill) * 5.5px, 5px) 5px);
+  transition: --fill 0.5s var(--ease-nib), border-color 0.3s;
+  @media (hover: hover) { &:hover { --fill: 1; border-color: var(--color-ink); } }
+}
+/* lettering cut with ruled lines, like the title on an old map */
+@utility engraved {
+  color: transparent;
+  -webkit-text-stroke: 1.25px var(--line, var(--color-ink));
+  background: repeating-linear-gradient(0deg, var(--line, var(--color-ink)) 0 1.4px, transparent 1.4px 5px);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+/* engravings are stored in coloured ink; this prints them in black */
+@utility inked { filter: brightness(0); }
+
+/* Opening scene: one frame, sized to cover the screen */
+.scene { position: absolute; left: 62%; top: 60%; width: max(100%, 65svh); aspect-ratio: 1300 / 2000; transform: translate(-62%, -60%); }
+@media (min-aspect-ratio: 9/10) {
+  .scene {
+    left: 60%; width: max(100%, 242.86svh); aspect-ratio: 3400 / 1400; transform: translate(-60%, 0);
+    /* on very wide, short screens slide up to show the floor, but keep the curtain rod clear of the header */
+    top: min(0px, max(100svh - 41.18vw, 6.75rem - 7.74vw));
+  }
+}
+.fabric-strip { flex: 1 1 0; transition: flex-grow 0.9s var(--ease-nib); }
+.fabric-strip[data-open="true"] { flex-grow: 5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
