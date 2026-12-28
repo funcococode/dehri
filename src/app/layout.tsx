@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Hanken_Grotesk, Homemade_Apple } from "next/font/google";
 import type { ReactNode } from "react";
 import { BagDrawer } from "@/components/Bag";
+import { Catalogue } from "@/components/Catalogue";
 import { PageTransition } from "@/components/PageTransition";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
+import { getProducts } from "@/lib/products";
 import "./globals.css";
 
 const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text" });
@@ -18,19 +20,22 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#f6f6f3" };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const products = await getProducts();
   return (
     <html lang="en" className={`${text.variable} ${display.variable} ${hand.variable}`}>
       <body>
         <a href="#main" className="fixed top-2 left-2 z-[90] -translate-y-20 bg-ink px-5 py-3 text-paper focus:translate-y-0">Skip to content</a>
-        <Motion>
-          <PageTransition>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
-            <BagDrawer />
-          </PageTransition>
-        </Motion>
+        <Catalogue products={products}>
+          <Motion>
+            <PageTransition>
+              <Header />
+              <main id="main">{children}</main>
+              <Footer />
+              <BagDrawer />
+            </PageTransition>
+          </Motion>
+        </Catalogue>
       </body>
     </html>
   );

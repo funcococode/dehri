@@ -2,13 +2,15 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { families, familyHex, products, rooms } from "@/lib/catalogue";
+import { families, familyHex, rooms } from "@/lib/catalogue";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { useCatalogue } from "./Catalogue";
 import { RoomLink } from "./PageTransition";
 
 export function Footer() {
   const root = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const products = useCatalogue();
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_OK, () => {
       const q = gsap.utils.selector(root), [street] = q("[data-street]");

@@ -3,13 +3,13 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { image, money, products, rooms, type Product, type Room } from "@/lib/catalogue";
+import { image, money, rooms, type Product, type Room } from "@/lib/catalogue";
 import { bag, useBag } from "@/lib/bag";
+import { useCatalogue } from "./Catalogue";
 import { RoomLink } from "./PageTransition";
 import { useDialog } from "./useDialog";
 
 const ease = [0.62, 0.05, 0.12, 1] as const;
-const designs = (r: Room) => products.filter((p) => p.category === r.slug);
 
 function BagButton() {
   const { count } = useBag();
@@ -61,6 +61,8 @@ export function Header() {
 /** Three sheets drop from the top, one over the other: solid ink, ruled paper, then the page with the menu on it. */
 function Drawer({ close, pathname }: { close: () => void; pathname: string }) {
   const panel = useRef<HTMLDivElement>(null);
+  const products = useCatalogue();
+  const designs = (r: Room) => products.filter((p) => p.category === r.slug);
   const [room, setRoom] = useState<Room>(rooms.find((r) => pathname.endsWith(r.slug)) ?? rooms[0]);
   const [look, setLook] = useState<Product | null>(null);
   const [sub, setSub] = useState(false); // second layer, on small screens
@@ -68,8 +70,7 @@ function Drawer({ close, pathname }: { close: () => void; pathname: string }) {
   const opener = useRef<HTMLButtonElement | null>(null);
   useDialog(true, () => (sub ? setSub(false) : close()), panel);
   useEffect(() => { if (sub) back.current?.focus({ preventScroll: true }); else opener.current?.focus({ preventScroll: true }); }, [sub]);
-  const shown = look ?? designs(room).find((p) => p.slug === room.cover[0])!;
-  const colour = look ? look.colours[0].id : room.cover[1];
+  const [shown, colour] = look ? [look.slug, look.colours[0].id] : room.cover;
   const sheet = (i: number) => ({ initial: { y: "-104%" }, animate: { y: 0 }, exit: { y: "-104%" }, transition: { duration: 0.75, ease, delay: i * 0.09 } });
   const leave = (i: number) => ({ ...sheet(i), exit: { y: "-104%", transition: { duration: 0.55, ease, delay: (2 - i) * 0.06 } } });
   const size = "h-[calc(100svh-2.5rem)] lg:h-[min(46rem,calc(100svh-5rem))]";
@@ -113,8 +114,8 @@ function Drawer({ close, pathname }: { close: () => void; pathname: string }) {
           </div>
           <div className="relative my-8 aspect-[4/5] border border-ink/25 xl:my-10">
             <AnimatePresence initial={false}>
-              <motion.div key={shown.slug + colour} className="absolute inset-0 bg-paper" initial={{ clipPath: "inset(0% 0% 100% 0%)" }} animate={{ clipPath: "inset(0% 0% 0% 0%)" }} exit={{ opacity: 0.99 }} transition={{ duration: 0.6, ease }}>
-                <Image src={image(shown.slug, colour)} alt="" fill sizes="32rem" className="object-cover" />
+              <motion.div key={shown + colour} className="absolute inset-0 bg-paper" initial={{ clipPath: "inset(0% 0% 100% 0%)" }} animate={{ clipPath: "inset(0% 0% 0% 0%)" }} exit={{ opacity: 0.99 }} transition={{ duration: 0.6, ease }}>
+                <Image src={image(shown, colour)} alt="" fill sizes="32rem" className="object-cover" />
               </motion.div>
             </AnimatePresence>
           </div>

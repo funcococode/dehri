@@ -1,5 +1,3 @@
-import data from "@/data/products.json";
-
 export type Colour = { id: string; name: string; family: string; base: string; accent: string; third: string; wall: string };
 export type Size = { label: string; add: number };
 export type Product = {
@@ -9,8 +7,6 @@ export type Product = {
 export type RoomSlug = "cushion-covers" | "sofa-throws" | "bedsheets" | "curtains";
 export type Room = { slug: RoomSlug; name: string; one: string; line: string; cover: [string, string] };
 
-export const products = data as unknown as Product[];
-
 export const rooms: Room[] = [
   { slug: "cushion-covers", name: "Cushion covers", one: "Cushion cover", line: "The quickest way to change a room, and the easiest to change back.", cover: ["makhmal", "bottle"] },
   { slug: "sofa-throws", name: "Sofa throws", one: "Sofa throw", line: "Thrown over an arm, pulled over knees, fought over by nine o’clock.", cover: ["lehar", "rani"] },
@@ -19,7 +15,7 @@ export const rooms: Room[] = [
 ];
 
 export const roomOf = (slug: string) => rooms.find((r) => r.slug === slug);
-export const productOf = (slug: string) => products.find((p) => p.slug === slug);
+export const productOf = (products: Product[], slug: string) => products.find((p) => p.slug === slug);
 export const colourOf = (p: Product, id?: string | null) => p.colours.find((c) => c.id === id) ?? p.colours[0];
 export const image = (slug: string, colour: string, detail = false) => `/images/photo-${slug}-${colour}${detail ? "-detail" : ""}.webp`;
 /** The same picture as an engraving. `large` and `detail` are cut finer, for bigger plates. */

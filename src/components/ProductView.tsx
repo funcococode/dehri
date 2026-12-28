@@ -3,7 +3,8 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { bag } from "@/lib/bag";
-import { colourOf, money, products, roomOf, type Product } from "@/lib/catalogue";
+import { colourOf, money, roomOf, type Product } from "@/lib/catalogue";
+import { useCatalogue } from "./Catalogue";
 import { RoomLink } from "./PageTransition";
 import { Plate } from "./Plate";
 import { ProductCard } from "./ProductCard";
@@ -24,7 +25,7 @@ export function ProductView({ product: p, colourId }: { product: Product; colour
   // Next keeps useSearchParams in step with the native history API.
   const setColour = (id: string) => history.replaceState(null, "", `?colour=${id}`);
   const add = () => bag.add({ slug: p.slug, colour: c.id, size, qty });
-  const friends = products.filter((q) => q.category !== p.category).flatMap((q) => { const m = q.colours.find((k) => k.family === c.family); return m ? [{ q, m }] : []; })
+  const friends = useCatalogue().filter((q) => q.category !== p.category).flatMap((q) => { const m = q.colours.find((k) => k.family === c.family); return m ? [{ q, m }] : []; })
     .filter((x, i, all) => all.findIndex((y) => y.q.category === x.q.category) === i);
 
   return (

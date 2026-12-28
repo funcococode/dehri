@@ -1,10 +1,12 @@
-import { products, rooms, type Room } from "@/lib/catalogue";
+import { rooms, type Room } from "@/lib/catalogue";
+import { getProducts } from "@/lib/products";
 import { RoomLink } from "./PageTransition";
 import { RoomTitle } from "./RoomTitle";
 import { Suspense } from "react";
 import { ShopGrid, ShopGridFromUrl } from "./ShopGrid";
 
-export function ShopPage({ room }: { room?: Room }) {
+export async function ShopPage({ room }: { room?: Room }) {
+  const products = await getProducts();
   const items = room ? products.filter((p) => p.category === room.slug) : products;
   const tab = "block py-2 whitespace-nowrap";
   return (

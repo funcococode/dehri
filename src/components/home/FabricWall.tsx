@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { colourOf, image, ink, money, productOf } from "@/lib/catalogue";
+import { image, ink, money, productOf } from "@/lib/catalogue";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { useCatalogue } from "../Catalogue";
 import { RoomLink } from "../PageTransition";
 
 const bolts: [string, string][] = [["parda", "lac"], ["lehar", "genda"], ["bageecha", "raat"], ["jaal", "neem"], ["lehariya", "rani"], ["chaukhana", "samundar"], ["patti", "sarson"], ["genda", "raat"]];
@@ -11,6 +12,9 @@ const bolts: [string, string][] = [["parda", "lac"], ["lehar", "genda"], ["bagee
 export function FabricWall() {
   const [open, setOpen] = useState(2);
   const root = useRef<HTMLElement>(null);
+  const products = useCatalogue();
+  // a bolt whose product or colour is off sale is left out
+  const shown = bolts.flatMap(([slug, id]) => { const p = productOf(products, slug), c = p?.colours.find((k) => k.id === id); return p && c ? [{ p, c }] : []; });
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_OK, () => {
       gsap.from("[data-bolt]", { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, stagger: 0.06, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: { trigger: "[data-wall]", start: "top 75%" } });
@@ -23,8 +27,8 @@ export function FabricWall() {
         <p className="hand max-w-[30ch] text-[1.2rem]">Pull a length open. If you like it up close, you’ll like it across the room.</p>
       </div>
       <div data-wall className="flex h-[46rem] flex-col divide-ink border-y border-ink max-md:divide-y md:h-[80svh] md:min-h-[34rem] md:flex-row md:divide-x">
-        {bolts.map(([slug, id], i) => {
-          const p = productOf(slug)!, c = colourOf(p, id), on = i === open;
+        {shown.map(({ p, c }, i) => {
+          const slug = p.slug, id = c.id, on = i === open;
           return (
             <div key={slug} data-bolt data-open={on} className="fabric-strip relative min-h-0 min-w-0 overflow-hidden" onPointerEnter={(e) => { if (e.pointerType === "mouse") setOpen(i); }}>
               <Image src={ink(slug, id, "detail")} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" quality={85} className="inked object-cover" />

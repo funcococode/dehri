@@ -4,17 +4,19 @@ import { useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { bag, keyOf, unitPrice, useBag, type Line } from "@/lib/bag";
 import { colourOf, image, money, productOf } from "@/lib/catalogue";
+import { useCatalogue } from "./Catalogue";
 import { RoomLink } from "./PageTransition";
 import { useDialog } from "./useDialog";
 
 const ease = [0.62, 0.05, 0.12, 1] as const;
 
 export function BagLines({ lines }: { lines: Line[] }) {
+  const products = useCatalogue();
   return (
     <ul>
       <AnimatePresence initial={false}>
         {lines.map((l) => {
-          const p = productOf(l.slug)!, c = colourOf(p, l.colour), k = keyOf(l), href = `/product/${p.slug}?colour=${c.id}`;
+          const p = productOf(products, l.slug)!, c = colourOf(p, l.colour), k = keyOf(l), href = `/product/${p.slug}?colour=${c.id}`;
           return (
             <motion.li key={k} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.4, ease }} className="overflow-hidden">
               <div className="flex gap-4 border-b border-ink/25 py-5">
@@ -24,7 +26,7 @@ export function BagLines({ lines }: { lines: Line[] }) {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-baseline justify-between gap-3">
                     <RoomLink href={href} label={p.name} className="font-display text-2xl leading-tight">{p.name}</RoomLink>
-                    <span className="tabular-nums">{money(unitPrice(l) * l.qty)}</span>
+                    <span className="tabular-nums">{money(unitPrice(p, l) * l.qty)}</span>
                   </div>
                   <p className="text-[0.95rem] leading-snug text-ink/75">{c.name}<br />{l.size}</p>
                   <div className="mt-auto flex items-center justify-between pt-3">

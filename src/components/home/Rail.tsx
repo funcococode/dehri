@@ -1,12 +1,14 @@
 "use client";
 import { useRef } from "react";
-import { productOf, products } from "@/lib/catalogue";
+import { productOf } from "@/lib/catalogue";
+import { useCatalogue } from "../Catalogue";
 import { ProductCard } from "../ProductCard";
 import { RoomLink } from "../PageTransition";
 
 const picks = ["genda", "kinara", "subah", "dhoop", "lehariya", "chaukhana", "boond", "patti"];
 
 export function Rail() {
+  const products = useCatalogue();
   const track = useRef<HTMLUListElement>(null);
   const move = (d: number) => track.current?.scrollBy({ left: d * track.current.clientWidth * 0.7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const arrow = "hatch grid size-12 place-items-center text-xl";
@@ -20,7 +22,7 @@ export function Rail() {
         </div>
       </div>
       <ul ref={track} className="no-bar gutter flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[clamp(1.125rem,4vw,4rem)] md:gap-6">
-        {picks.map((slug) => <li key={slug} className="w-[72vw] max-w-[23rem] shrink-0 snap-start"><ProductCard product={productOf(slug)!} sizes="(min-width: 640px) 23rem, 72vw" /></li>)}
+        {picks.flatMap((slug) => productOf(products, slug) ?? []).map((p) => <li key={p.slug} className="w-[72vw] max-w-[23rem] shrink-0 snap-start"><ProductCard product={p} sizes="(min-width: 640px) 23rem, 72vw" /></li>)}
       </ul>
       <div className="gutter mt-12"><RoomLink href="/shop" label="Every design" className="thread text-lg">Shop all {products.length} designs</RoomLink></div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { productOf } from "./catalogue";
+import { useCatalogue } from "@/components/Catalogue";
+import { productOf, type Product } from "./catalogue";
 
 export type Line = { slug: string; colour: string; size: string; qty: number };
 type State = { lines: Line[]; open: boolean };
@@ -10,9 +11,11 @@ const EMPTY: State = { lines: [], open: false };
 let state: State | null = null;
 const listeners = new Set<() => void>();
 
-function valid(l: Line) {
-  const p = productOf(l?.slug);
-  return !!p && p.colours.some((c) => c.id === l.colour) && p.sizes.some((s) => s.label === l.size) && Number.isInteger(l.qty) && l.qty > 0;
+const valid = (l: Line) => typeof l?.slug === "string" && typeof l.colour === "string" && typeof l.size === "string" && Number.isInteger(l.qty) && l.qty > 0;
+/** A saved line whose product, colour or size is off sale stays saved, but is not shown or counted. */
+function onSale(products: Product[], l: Line) {
+  const p = productOf(products, l.slug);
+  return !!p && p.colours.some((c) => c.id === l.colour) && p.sizes.some((s) => s.label === l.size);
 }
 function load(): Line[] {
   try {
@@ -34,10 +37,7 @@ function subscribe(f: () => void) {
 }
 
 export const keyOf = (l: Omit<Line, "qty">) => `${l.slug}|${l.colour}|${l.size}`;
-export const unitPrice = (l: Line) => {
-  const p = productOf(l.slug)!;
-  return p.price + (p.sizes.find((s) => s.label === l.size)?.add ?? 0);
-};
+export const unitPrice = (p: Product, l: Line) => p.price + (p.sizes.find((s) => s.label === l.size)?.add ?? 0);
 export const bag = {
   add(line: Line) {
     const { lines } = read();
@@ -53,5 +53,7 @@ export const bag = {
 };
 export function useBag() {
   const s = useSyncExternalStore(subscribe, read, () => EMPTY);
-  return { ...s, count: s.lines.reduce((n, l) => n + l.qty, 0), subtotal: s.lines.reduce((n, l) => n + l.qty * unitPrice(l), 0) };
+  const products = useCatalogue();
+  const lines = s.lines.filter((l) => onSale(products, l));
+  return { open: s.open, lines, count: lines.reduce((n, l) => n + l.qty, 0), subtotal: lines.reduce((n, l) => n + l.qty * unitPrice(productOf(products, l.slug)!, l), 0) };
 }

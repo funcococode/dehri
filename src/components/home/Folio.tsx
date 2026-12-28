@@ -1,13 +1,15 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { image, products, rooms } from "@/lib/catalogue";
+import { image, rooms } from "@/lib/catalogue";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { useCatalogue } from "../Catalogue";
 import { RoomLink } from "../PageTransition";
 
 /** Four plates cut white on black. Point at one to see the real thing. */
 export function Folio() {
   const root = useRef<HTMLElement>(null);
+  const products = useCatalogue();
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_OK, () => {
       gsap.from("[data-plate]", { "--draw": "0%", duration: 1.8, stagger: 0.16, ease: "power2.inOut", scrollTrigger: { trigger: root.current, start: "top 62%" } });
