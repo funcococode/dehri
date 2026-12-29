@@ -5,9 +5,11 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { usePathname } from "next/navigation";
 import { image, money, rooms, type Product, type Room } from "@/lib/catalogue";
 import { bag, useBag } from "@/lib/bag";
+import { wishlist } from "@/lib/wishlist";
 import { useCatalogue } from "./Catalogue";
 import { RoomLink } from "./PageTransition";
 import { useDialog } from "./useDialog";
+import { WishlistLink } from "./Wishlist";
 
 const ease = [0.62, 0.05, 0.12, 1] as const;
 
@@ -24,6 +26,11 @@ function BagButton() {
     </button>
   );
 }
+/** Log in, or the account once the server has said who this is. */
+function AccountLink({ className }: { className?: string }) {
+  const { user } = useBag();
+  return <RoomLink href={user ? "/account" : "/account/login"} label={user ? "Your account" : "Log in"} className={className}>{user ? "Account" : "Log in"}</RoomLink>;
+}
 const bar = "gutter grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-20";
 const logo = "font-display text-[2rem] leading-none tracking-tight md:text-[2.5rem]";
 
@@ -34,6 +41,7 @@ export function Header() {
   const [menu, setMenu] = useState(false);
   const pathname = usePathname();
   useEffect(() => { setMenu(false); setHidden(false); }, [pathname]);
+  useEffect(() => wishlist.start(), []);
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setSolid(y > 80);
@@ -49,7 +57,8 @@ export function Header() {
           <RoomLink href="/" aria-label="Dehri, home" className={logo}>Dehri</RoomLink>
           <div className="flex items-center gap-8 justify-self-end">
             <RoomLink href="/shop" label="Every design" className="thread hidden md:block">Shop all</RoomLink>
-            <BagButton />
+            <AccountLink className="thread hidden md:block" />
+            <div className="flex items-center gap-1 md:gap-4"><WishlistLink /><BagButton /></div>
           </div>
         </div>
       </motion.header>
@@ -123,6 +132,8 @@ function Drawer({ close, pathname }: { close: () => void; pathname: string }) {
         <div className="gutter hidden shrink-0 items-center gap-10 border-t border-ink/25 py-4 lg:flex">
           <RoomLink href="/shop" label="Every design" className="thread">Shop all {products.length} designs</RoomLink>
           <RoomLink href="/" className="thread">Home</RoomLink>
+          <RoomLink href="/wishlist" label="Your wishlist" className="thread">Wishlist</RoomLink>
+          <AccountLink className="thread" />
         </div>
 
         {/* small screens: categories first, then a second sheet drops over them */}
@@ -134,7 +145,7 @@ function Drawer({ close, pathname }: { close: () => void; pathname: string }) {
               </motion.li>
             ))}
           </ul>
-          <div className="flex justify-between"><RoomLink href="/shop" label="Every design" className="thread">Shop all</RoomLink><RoomLink href="/" className="thread">Home</RoomLink></div>
+          <div className="flex justify-between"><RoomLink href="/shop" label="Every design" className="thread">Shop all</RoomLink><RoomLink href="/" className="thread">Home</RoomLink><RoomLink href="/wishlist" label="Your wishlist" className="thread">Wishlist</RoomLink><AccountLink className="thread" /></div>
         </div>
         <AnimatePresence>
           {sub && (

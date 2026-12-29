@@ -11,6 +11,7 @@ import { ProductCard } from "./ProductCard";
 import { RoomTitle } from "./RoomTitle";
 import { Stepper } from "./Bag";
 import { Swatches } from "./Swatches";
+import { WishButton } from "./Wishlist";
 
 export function ProductFromUrl({ product }: { product: Product }) {
   return <ProductView product={product} colourId={useSearchParams().get("colour")} />;
@@ -66,6 +67,7 @@ export function ProductView({ product: p, colourId }: { product: Product; colour
               <Stepper qty={qty} onChange={setQty} label={p.name} />
               <motion.button type="button" onClick={add} whileTap={{ scale: 0.98 }} className="hatch-solid h-14 flex-1 px-6 text-lg">Add to bag</motion.button>
             </div>
+            <WishButton wish={{ slug: p.slug, colour: c.id }} />
 
             <dl className="mt-10 max-w-lg border-t border-ink/25">
               {[["Fabric", p.fabric], ["In the box", p.includes], ["Care", p.care]].map(([k, v]) => (

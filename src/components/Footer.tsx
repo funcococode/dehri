@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { useBag } from "@/lib/bag";
 import { families, familyHex, rooms } from "@/lib/catalogue";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { useCatalogue } from "./Catalogue";
@@ -11,6 +12,7 @@ export function Footer() {
   const root = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const products = useCatalogue();
+  const { user } = useBag();
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_OK, () => {
       const q = gsap.utils.selector(root), [street] = q("[data-street]");
@@ -49,6 +51,8 @@ export function Footer() {
               <li><RoomLink href="/" className={item}>Home</RoomLink></li>
               <li><RoomLink href="/shop" label="Every design" className={item}>Shop all</RoomLink></li>
               <li><RoomLink href="/bag" label="Your bag" className={item}>Your bag</RoomLink></li>
+              <li><RoomLink href="/wishlist" label="Your wishlist" className={item}>Your wishlist</RoomLink></li>
+              <li><RoomLink href={user ? "/account" : "/account/login"} label={user ? "Your account" : "Log in"} className={item}>{user ? "Your account" : "Log in"}</RoomLink></li>
             </ul>
           </div>
         </nav>

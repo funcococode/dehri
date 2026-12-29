@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { bag, keyOf, unitPrice, useBag, type Line } from "@/lib/bag";
 import { colourOf, image, money, productOf } from "@/lib/catalogue";
@@ -58,6 +58,7 @@ export function BagDrawer() {
   const { lines, open, subtotal, count } = useBag();
   const panel = useRef<HTMLDivElement>(null);
   useDialog(open, bag.close, panel);
+  useEffect(() => bag.start(), []);
   return (
     <AnimatePresence>
       {open && (
@@ -91,11 +92,19 @@ export function BagDrawer() {
   );
 }
 
+/** Where the bag is kept, and for guests how to keep it for good. */
+function KeptWhere({ className }: { className: string }) {
+  const { user, saved } = useBag();
+  return saved ? <p className={className}>Your bag is saved to your account.</p> : (
+    <p className={className}>Your bag is saved on this device.{user === null && <> <RoomLink href="/account/login?next=/bag" label="Log in" className="thread">Log in</RoomLink> to keep it on all of them.</>}</p>
+  );
+}
+
 export function BagPage() {
   const { lines, subtotal, count } = useBag();
   if (!count) return (
     <div className="pb-32">
-      <p className="mb-8 max-w-[30ch] text-2xl leading-snug">Your bag is empty. Anything you add stays here on this device until you come back.</p>
+      <p className="mb-8 max-w-[30ch] text-2xl leading-snug">Your bag is empty. Anything you add stays here until you come back.</p>
       <RoomLink href="/shop" label="Every design" className="hatch-solid inline-block px-8 py-4">Shop all</RoomLink>
     </div>
   );
@@ -106,7 +115,8 @@ export function BagPage() {
         <p className="flex justify-between border-b border-ink/25 pb-4 text-2xl"><span>Subtotal</span><span className="tabular-nums">{money(subtotal)}</span></p>
         <p className="py-4 text-ink/75">Delivery and taxes are worked out at checkout.</p>
         <button type="button" disabled aria-describedby="soon" className="w-full border border-ink/40 py-4 text-ink/70">Checkout</button>
-        <p id="soon" className="pt-4 text-ink/75">Online checkout isn’t open yet. Your bag is saved on this device.</p>
+        <p id="soon" className="pt-4 text-ink/75">Online checkout isn’t open yet.</p>
+        <KeptWhere className="pt-2 text-ink/75" />
       </div>
     </div>
   );
